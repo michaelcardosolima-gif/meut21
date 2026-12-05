@@ -88,6 +88,7 @@ a:hover{text-decoration:underline}
 
 .destaque{display:grid;grid-template-columns:1.4fr 1fr;gap:26px}
 .destaque .card.grande .thumb{aspect-ratio:16/9}
+@media (min-width:901px){.destaque .card.grande .thumb{aspect-ratio:auto;flex:1 1 auto;min-height:300px}.destaque .card.grande .thumb img{position:relative;height:100%}}
 .destaque .card.grande h3{font-size:clamp(24px,2.6vw,32px)}
 .destaque .lado{display:grid;gap:26px}
 .destaque .lado .card{flex-direction:row}
