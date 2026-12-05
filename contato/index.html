@@ -45,13 +45,13 @@ gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personali
 <div class="container"><div class="pagina"><nav class="migalhas"><a href="../">Início</a> › Contato</nav><h1>Contato</h1>
 <p>Quer sugerir um tema, avisar sobre um erro, propor uma parceria ou contar a história da sua família? Será um prazer ouvir você.</p>
 <p>📧 E-mail: <a href="mailto:contato@meut21.com.br">contato@meut21.com.br</a></p>
-<form class="form-contato" name="contato" method="POST" data-netlify="true" netlify-honeypot="campo-bot" action="../contato/obrigado/">
-<input type="hidden" name="form-name" value="contato"><p style="display:none"><label>Não preencha: <input name="campo-bot"></label></p>
+<form class="form-contato" id="form-contato" onsubmit="var f=this;var c='contato@meut21.com.br';var a='Contato pelo site — '+f.nome.value;var b=f.mensagem.value+'\n\n'+f.nome.value+' ('+f.email.value+')';location.href='mailto:'+c+'?subject='+encodeURIComponent(a)+'&body='+encodeURIComponent(b);return false;">
 <label for="nome">Seu nome</label><input id="nome" name="nome" required>
 <label for="email">Seu e-mail</label><input id="email" name="email" type="email" required>
 <label for="msg">Mensagem</label><textarea id="msg" name="mensagem" rows="6" required></textarea>
 <label style="font-weight:600;font-size:15px"><input type="checkbox" required style="width:auto"> Li e concordo com a <a href="../politica-de-privacidade/">Política de Privacidade</a>.</label>
-<button type="submit">Enviar mensagem</button></form>
+<button type="submit">Enviar mensagem</button>
+<p style="font-size:14px;color:#5b6478">Ao enviar, seu aplicativo de e-mail vai abrir com a mensagem pronta. É só tocar em enviar.</p></form>
 <p style="font-size:15px;color:#5b6478;margin-top:20px">Atenção: não respondemos dúvidas médicas individuais. Em caso de urgência, procure um serviço de saúde ou ligue 192 (SAMU).</p></div></div></main>
 <footer class="rodape"><div class="container">
 <div class="colunas">
