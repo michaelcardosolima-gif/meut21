@@ -71,6 +71,7 @@ a:hover{text-decoration:underline}
 .card{background:var(--card);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;border:1px solid var(--borda)}
 .card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -18px rgba(19,40,107,.35)}
 .card a{color:inherit}
+.card>a{display:flex;flex-direction:column;flex:1 1 auto}
 .card a:hover{text-decoration:none}
 .card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--azul-claro)}
 .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -91,10 +92,11 @@ a:hover{text-decoration:underline}
 @media (min-width:901px){.destaque .card.grande .thumb{aspect-ratio:auto;flex:1 1 auto;min-height:300px}.destaque .card.grande .thumb img{position:relative;height:100%}}
 .destaque .card.grande h3{font-size:clamp(24px,2.6vw,32px)}
 .destaque .lado{display:grid;gap:26px}
-.destaque .lado .card{flex-direction:row}
+.destaque .lado .card>a{flex-direction:row}
+.destaque .lado .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .destaque .lado .card .thumb{aspect-ratio:auto;width:42%;flex-shrink:0}
 .destaque .lado .card h3{font-size:19px}
-@media (max-width:900px){.destaque{grid-template-columns:1fr}.destaque .lado .card{flex-direction:column}.destaque .lado .card .thumb{width:100%;aspect-ratio:16/10}}
+@media (max-width:900px){.destaque{grid-template-columns:1fr}.destaque .lado .card>a{flex-direction:column}.destaque .lado .card .thumb{width:100%;aspect-ratio:16/10}}
 
 .categorias-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 @media (max-width:980px){.categorias-grid{grid-template-columns:repeat(2,1fr)}}
