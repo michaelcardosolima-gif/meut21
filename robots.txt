@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /busca/
+
+Sitemap: https://meut21.com.br/sitemap.xml
