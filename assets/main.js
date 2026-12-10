@@ -109,3 +109,11 @@
   }
   $$('.reabrir-cookies').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); if(bx) bx.classList.add('mostrar'); }); });
 })();
+/* modo noturno */
+(function(){
+  var b=document.querySelector('.btn-tema'); if(!b) return;
+  var root=document.documentElement, meta=document.querySelector('meta[name="theme-color"]');
+  function aplicar(t){ root.setAttribute('data-tema',t); b.setAttribute('aria-label', t==='escuro'?'Ativar modo claro':'Ativar modo noturno'); b.setAttribute('aria-pressed', t==='escuro'?'true':'false'); if(meta) meta.setAttribute('content', t==='escuro'?'#0f1420':'#0A47B8'); }
+  aplicar(root.getAttribute('data-tema')||'claro');
+  b.addEventListener('click',function(){ var t=root.getAttribute('data-tema')==='escuro'?'claro':'escuro'; aplicar(t); try{localStorage.setItem('tema',t);}catch(e){} });
+})();
