@@ -390,3 +390,6 @@ h1,h2,h3{letter-spacing:-.02em}
 [data-tema="escuro"] .btn-wa{background:#123222;color:#6ee7a0}
 .link-gratis{display:block;margin-top:16px;padding:12px 14px;border-radius:12px;background:#e7f8ee;color:#0f7a3d;font-weight:700;font-size:15px;text-decoration:none!important}
 [data-tema="escuro"] .link-gratis{background:#123222;color:#6ee7a0}
+.link-carta{display:block;margin-top:16px;padding:12px 14px;border-radius:12px;background:#fff4d6;color:#8a5a00;font-weight:700;font-size:15px;text-decoration:none!important}
+[data-tema="escuro"] .link-carta{background:#2e2610;color:#fcd34d}
+.link-carta+.link-gratis{margin-top:8px}
