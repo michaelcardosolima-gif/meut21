@@ -377,3 +377,11 @@ h1,h2,h3{letter-spacing:-.02em}
 .box.ciencia{border-color:var(--verde)!important}.box.ciencia::before{content:"O que diz a ciência"}
 .box.mito{border-color:#7c3aed!important}.box.mito::before{content:"Mito ou verdade"}
 .rodape-card .ico,.meta .ico{width:15px;height:15px;vertical-align:-2px}
+/* hero centralizado */
+.hero .hero-grid>div:first-child{text-align:center}
+.hero h1,.hero p{margin-left:auto;margin-right:auto}
+.hero .busca-hero{margin-left:auto;margin-right:auto}
+.hero .chips{justify-content:center}
+.confianca{width:fit-content;max-width:100%;margin-left:auto!important;margin-right:auto!important;text-align:left}
+
+@media (max-width:640px){.hero .chips{justify-content:flex-start}}
