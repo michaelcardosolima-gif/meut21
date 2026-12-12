@@ -377,3 +377,7 @@ h1,h2,h3{letter-spacing:-.02em}
 .box.ciencia{border-color:var(--verde)!important}.box.ciencia::before{content:"O que diz a ciência"}
 .box.mito{border-color:#7c3aed!important}.box.mito::before{content:"Mito ou verdade"}
 .rodape-card .ico,.meta .ico{width:15px;height:15px;vertical-align:-2px}
+
+.cada-um{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;color:var(--texto-suave);margin:18px 0 0}
+.cada-um .ico{color:var(--verde);margin-top:3px}
+.cada-um strong{color:var(--texto)}
