@@ -117,3 +117,22 @@
   aplicar(root.getAttribute('data-tema')||'claro');
   b.addEventListener('click',function(){ var t=root.getAttribute('data-tema')==='escuro'?'claro':'escuro'; aplicar(t); try{localStorage.setItem('tema',t);}catch(e){} });
 })();
+
+// ===== Ouvir artigo (leitura em voz alta, grátis, sem internet extra) =====
+(function(){
+  var b=document.querySelector('.btn-ouvir'); if(!b||!('speechSynthesis' in window)) return;
+  b.hidden=false; var falando=false, lbl=b.querySelector('span');
+  function texto(){
+    var partes=[document.querySelector('.artigo-topo h1')];
+    document.querySelectorAll('.conteudo > *').forEach(function(el){ if(!el.matches('table,.toc,.toc-mobile,script,style,.anuncio,figure')) partes.push(el); });
+    return partes.filter(Boolean).map(function(el){return el.innerText}).join('. ').replace(/\s+/g,' ');
+  }
+  function parar(){ speechSynthesis.cancel(); falando=false; lbl.textContent='Ouvir artigo'; b.classList.remove('ativo'); }
+  b.addEventListener('click',function(){
+    if(falando){ parar(); return; }
+    var t=texto(), pedacos=t.match(/[^.!?]+[.!?]*/g)||[t], vozes=speechSynthesis.getVoices(), voz=vozes.filter(function(v){return /pt[-_]BR/i.test(v.lang)})[0]||vozes.filter(function(v){return /^pt/i.test(v.lang)})[0];
+    speechSynthesis.cancel(); falando=true; lbl.textContent='Parar leitura'; b.classList.add('ativo');
+    pedacos.forEach(function(p,i){ var u=new SpeechSynthesisUtterance(p.trim()); u.lang='pt-BR'; if(voz)u.voice=voz; u.rate=1; if(i===pedacos.length-1)u.onend=parar; speechSynthesis.speak(u); });
+  });
+  window.addEventListener('pagehide',parar);
+})();

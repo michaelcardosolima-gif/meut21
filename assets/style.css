@@ -381,3 +381,12 @@ h1,h2,h3{letter-spacing:-.02em}
 .cada-um{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;color:var(--texto-suave);margin:18px 0 0}
 .cada-um .ico{color:var(--verde);margin-top:3px}
 .cada-um strong{color:var(--texto)}
+.acoes-topo{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn-ouvir,.btn-wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border-radius:10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none!important}
+.btn-ouvir{background:var(--azul-claro);color:var(--azul);border:1px solid transparent}
+.btn-ouvir.ativo{background:var(--azul);color:#fff}
+.btn-wa{background:#e7f8ee;color:#0f7a3d;border:1px solid transparent}
+.btn-wa .ico,.btn-ouvir .ico{width:20px;height:20px}
+[data-tema="escuro"] .btn-wa{background:#123222;color:#6ee7a0}
+.link-gratis{display:block;margin-top:16px;padding:12px 14px;border-radius:12px;background:#e7f8ee;color:#0f7a3d;font-weight:700;font-size:15px;text-decoration:none!important}
+[data-tema="escuro"] .link-gratis{background:#123222;color:#6ee7a0}
