@@ -124,7 +124,7 @@
   b.hidden=false; var falando=false, lbl=b.querySelector('span');
   function texto(){
     var partes=[document.querySelector('.artigo-topo h1')];
-    document.querySelectorAll('.conteudo > *').forEach(function(el){ if(!el.matches('table,.toc,.toc-mobile,script,style,.anuncio,figure')) partes.push(el); });
+    document.querySelectorAll('.conteudo > *').forEach(function(el){ if(!el.matches('table,.toc,.toc-mobile,script,style,.anuncio,figure,form')) partes.push(el); });
     return partes.filter(Boolean).map(function(el){return el.innerText}).join('. ').replace(/\s+/g,' ');
   }
   function parar(){ speechSynthesis.cancel(); falando=false; lbl.textContent='Ouvir artigo'; b.classList.remove('ativo'); }
@@ -135,4 +135,24 @@
     pedacos.forEach(function(p,i){ var u=new SpeechSynthesisUtterance(p.trim()); u.lang='pt-BR'; if(voz)u.voice=voz; u.rate=1; if(i===pedacos.length-1)u.onend=parar; speechSynthesis.speak(u); });
   });
   window.addEventListener('pagehide',parar);
+})();
+
+// ===== Caixinha de mensagem (FormSubmit -> e-mail) =====
+(function(){
+  document.querySelectorAll('.form-desabafo').forEach(function(f){
+    var st=f.querySelector('.form-status'), bt=f.querySelector('button[type=submit]'), em=f.getAttribute('data-email');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(f.querySelector('.mel').value) return;
+      var d={nome:f.nome.value,email:f.email.value,assunto:f.assunto.value,mensagem:f.mensagem.value,_subject:'MEU T21 - '+f.assunto.value,_template:'box',_captcha:'false',pagina:location.href};
+      bt.disabled=true; st.textContent='Enviando...';
+      fetch('https://formsubmit.co/ajax/'+em,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+        .then(function(r){return r.json()}).then(function(r){
+          if(r && (r.success==='true'||r.success===true)){ st.textContent='Mensagem enviada! Obrigado por confiar na gente. 💛'; f.reset(); }
+          else throw 0;
+        }).catch(function(){
+          st.innerHTML='Não conseguimos enviar por aqui. <a href="mailto:'+em+'?subject='+encodeURIComponent('MEU T21 - '+d.assunto)+'&body='+encodeURIComponent(d.mensagem)+'">Toque aqui para enviar pelo seu e-mail</a>.';
+        }).finally(function(){bt.disabled=false;});
+    });
+  });
 })();

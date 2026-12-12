@@ -393,3 +393,11 @@ h1,h2,h3{letter-spacing:-.02em}
 .link-carta{display:block;margin-top:16px;padding:12px 14px;border-radius:12px;background:#fff4d6;color:#8a5a00;font-weight:700;font-size:15px;text-decoration:none!important}
 [data-tema="escuro"] .link-carta{background:#2e2610;color:#fcd34d}
 .link-carta+.link-gratis{margin-top:8px}
+.form-desabafo{display:grid;gap:12px;background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:16px;margin:16px 0 24px}
+.form-desabafo label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form-desabafo input,.form-desabafo select,.form-desabafo textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--borda);border-radius:10px;background:var(--fundo);color:var(--texto);width:100%}
+.form-desabafo button{min-height:48px;border:0;border-radius:10px;background:var(--azul);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.form-desabafo button:disabled{opacity:.6}
+.form-desabafo .mel{position:absolute;left:-9999px;width:1px;height:1px}
+.form-aviso{font-size:13px;color:var(--texto-suave);margin:0}
+.form-status{font-weight:700;margin:0}
